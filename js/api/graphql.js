@@ -1,0 +1,252 @@
+// ============================================
+// GraphQL API Client
+// ============================================
+
+import { API_CONFIG } from '../config.js';
+import { getToken } from '../auth/auth.js';
+
+/**
+ * Execute a GraphQL query
+ */
+export async function graphqlQuery(query, variables = {}) {
+    const token = getToken();
+    
+    if (!token) {
+        throw new Error('No authentication token found. Please log in.');
+    }
+    
+    try {
+        console.log('GraphQL Query:', {
+            endpoint: API_CONFIG.graphqlEndpoint,
+            hasToken: !!token,
+            tokenPreview: token.substring(0, 30) + '...',
+            variables: Object.keys(variables)
+        });
+        
+        const response = await fetch(API_CONFIG.graphqlEndpoint, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                query,
+                variables
+            })
+        });
+        
+        if (!response.ok) {
+            const errorText = await response.text();
+            console.error('GraphQL HTTP Error:', {
+                status: response.status,
+                statusText: response.statusText,
+                body: errorText.substring(0, 200)
+            });
+            throw new Error(`GraphQL request failed: ${response.statusText}`);
+        }
+        
+        const data = await response.json();
+        
+        if (data.errors) {
+            console.error('GraphQL Errors:', data.errors);
+            console.warn('Query that failed:', query.substring(0, 100));
+            throw new Error(data.errors[0]?.message || 'GraphQL query error');
+        }
+        
+        return data.data;
+        
+    } catch (error) {
+        console.error('GraphQL query error:', error);
+        throw error;
+    }
+}
+
+/**
+ * Get user basic information
+ * Example of NORMAL query
+ */
+export async function getUserInfo() {
+    const query = `
+        query {
+            user {
+                id
+                login
+                email
+                firstName
+                lastName
+            }
+        }
+    `;
+    
+    return graphqlQuery(query);
+}
+
+/**
+ * Get user transactions (XP)
+ * Example of query with ARGUMENTS and NESTED data
+ */
+export async function getUserTransactions(limit = 100) {
+    const query = `
+        query($limit: Int!) {
+            transaction(
+                where: {
+                    type: { _eq: "xp" }
+                    user: { id: { _is_null: false } }
+                }
+                order_by: { createdAt: desc }
+                limit: $limit
+            ) {
+                id
+                type
+                amount
+                createdAt
+                path
+                object {
+                    id
+                    name
+                    type
+                }
+            }
+        }
+    `;
+    
+    return graphqlQuery(query, { limit });
+}
+
+/**
+ * Get user progress/results
+ * Example of NESTED query with relationships
+ */
+export async function getUserProgress() {
+    const query = `
+        query {
+            progress {
+                id
+                grade
+                createdAt
+                updatedAt
+                path
+                object {
+                    id
+                    name
+                    type
+                }
+            }
+        }
+    `;
+    
+    return graphqlQuery(query);
+}
+
+/**
+ * Get audit information (up and down)
+ */
+export async function getUserAudits() {
+    const query = `
+        query {
+            user {
+                id
+                auditRatio
+                totalUp
+                totalDown
+            }
+        }
+    `;
+    
+    return graphqlQuery(query);
+}
+
+/**
+ * Get project results with filtering
+ * Example of query with ARGUMENTS  
+ */
+export async function getProjectResults() {
+    const query = `
+        query {
+            result(
+                where: {
+                    object: { type: { _eq: "project" } }
+                }
+                order_by: { createdAt: desc }
+            ) {
+                id
+                grade
+                type
+                createdAt
+                path
+                object {
+                    id
+                    name
+                    type
+                }
+            }
+        }
+    `;
+    
+    return graphqlQuery(query);
+}
+
+/**
+ * Get specific object by ID
+ * Example of query with specific ARGUMENT
+ */
+export async function getObjectById(objectId) {
+    const query = `
+        query($id: Int!) {
+            object(where: { id: { _eq: $id } }) {
+                id
+                name
+                type
+                attrs
+            }
+        }
+    `;
+    
+    return graphqlQuery(query, { id: objectId });
+}
+
+/**
+ * Get comprehensive user stats
+ * Combines multiple data sources
+ */
+export async function getUserStats() {
+    const query = `
+        query {
+            user {
+                id
+                login
+                auditRatio
+                totalUp
+                totalDown
+            }
+            transaction_aggregate(
+                where: { type: { _eq: "xp" } }
+            ) {
+                aggregate {
+                    sum {
+                        amount
+                    }
+                    count
+                }
+            }
+            result_aggregate(
+                where: { 
+                    object: { type: { _eq: "project" } }
+                }
+            ) {
+                aggregate {
+                    count
+                }
+            }
+            progress_aggregate {
+                aggregate {
+                    avg {
+                        grade
+                    }
+                }
+            }
+        }
+    `;
+    
+    return graphqlQuery(query);
+}

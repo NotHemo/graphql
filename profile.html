@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - GraphQL</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/profile.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <h1>My Profile</h1>
+            <button id="logoutBtn" class="btn-secondary">Logout</button>
+        </div>
+    </nav>
+    
+    <main class="profile-container">
+        <!-- User Info Section -->
+        <section class="user-info-section">
+            <div class="user-header">
+                <div id="userBasicInfo" class="user-basic-info">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Stats Cards Section -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card" id="xpCard">
+                    <h3>Total XP</h3>
+                    <div class="stat-value" id="totalXP">--</div>
+                </div>
+                
+                <div class="stat-card" id="auditCard">
+                    <h3>Audit Ratio</h3>
+                    <div class="stat-value" id="auditRatio">--</div>
+                </div>
+                
+                <div class="stat-card" id="projectsCard">
+                    <h3>Projects Completed</h3>
+                    <div class="stat-value" id="projectsCompleted">--</div>
+                </div>
+                
+                <div class="stat-card" id="gradeCard">
+                    <h3>Average Grade</h3>
+                    <div class="stat-value" id="averageGrade">--</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Graphs Section -->
+        <section class="graphs-section">
+            <h2>Statistics & Progress</h2>
+            
+            <div class="graph-container">
+                <div class="graph-card">
+                    <h3>XP Progression Over Time</h3>
+                    <svg id="xpOverTimeGraph" class="graph-svg"></svg>
+                </div>
+                
+                <div class="graph-card">
+                    <h3>Audit Ratio</h3>
+                    <svg id="auditRatioGraph" class="graph-svg"></svg>
+                </div>
+                
+                <div class="graph-card">
+                    <h3>XP by Project</h3>
+                    <svg id="xpByProjectGraph" class="graph-svg"></svg>
+                </div>
+                
+                <div class="graph-card">
+                    <h3>Pass/Fail Ratio</h3>
+                    <svg id="passFailGraph" class="graph-svg"></svg>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Projects List Section -->
+        <section class="projects-section">
+            <h2>Recent Projects</h2>
+            <div id="projectsList" class="projects-list">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+    
+    <script type="module" src="js/profile/main.js"></script>
+</body>
+</html>

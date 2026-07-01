@@ -1,0 +1,513 @@
+/* ================================================================
+   PHANTOM THIEVES DASHBOARD - PERSONA 5 ROYAL THEME
+   styles/main.css | Shared Base + Login Page
+   ================================================================ */
+
+/* -- FONT IMPORTS ----------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,700;1,800&family=Share+Tech+Mono&display=swap');
+
+/* -- DESIGN TOKENS ---------------------------------------------- */
+:root {
+  /* --- Colors --- */
+  --pt-void:         #070707;
+  --pt-bg:           #0a0a0a;
+  --pt-surface:      #111111;
+  --pt-surface-hi:   #191919;
+  --pt-red:          #E61919;
+  --pt-red-hot:      #FF1515;
+  --pt-red-dark:     #6B0000;
+  --pt-red-glow:     rgba(230, 25, 25, 0.42);
+  --pt-red-ghost:    rgba(230, 25, 25, 0.07);
+  --pt-gold:         #FFD700;
+  --pt-white:        #FFFFFF;
+  --pt-text:         #F0F0F0;
+  --pt-text-dim:     rgba(240, 240, 240, 0.52);
+  --pt-muted:        rgba(255, 255, 255, 0.12);
+
+  /* --- Typography --- */
+  --font-display:    'Bebas Neue', cursive;
+  --font-ui:         'Barlow Condensed', sans-serif;
+  --font-mono:       'Share Tech Mono', monospace;
+
+  /* --- Geometry --- */
+  --card-skew:       -6deg;
+  --card-skew-inv:    6deg;
+  --cut:              10px;
+
+  /* --- Animation timing --- */
+  --t-fast:          150ms;
+  --t-snap:          220ms;
+  --ease-out:        cubic-bezier(0.25, 0, 0, 1);
+  --ease-over:       cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-slam:       cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* -- GLOBAL RESET ----------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { height: 100%; }
+
+body {
+  min-height: 100vh;
+  background-color: var(--pt-bg);
+  color: var(--pt-text);
+  font-family: var(--font-ui);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* -- ANIMATED BACKGROUND GEOMETRY ------------------------------- */
+
+/* Drifting red column - top left */
+html::before {
+  content: '';
+  position: fixed;
+  width: 240px;
+  height: 1000px;
+  background: var(--pt-red);
+  opacity: 0.025;
+  left: -80px;
+  top: -250px;
+  transform: skewX(-18deg);
+  animation: bgDrift1 28s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Drifting red column - bottom right */
+html::after {
+  content: '';
+  position: fixed;
+  width: 160px;
+  height: 700px;
+  background: var(--pt-red);
+  opacity: 0.018;
+  right: 6%;
+  bottom: -200px;
+  transform: skewX(-18deg);
+  animation: bgDrift2 21s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes bgDrift1 {
+  0%, 100% { transform: skewX(-18deg) translateY(0); opacity: 0.025; }
+  50%       { transform: skewX(-18deg) translateY(-80px); opacity: 0.042; }
+}
+
+@keyframes bgDrift2 {
+  0%, 100% { transform: skewX(-18deg) translateY(0); opacity: 0.018; }
+  50%       { transform: skewX(-18deg) translateY(55px); opacity: 0.032; }
+}
+
+/* Halftone dot field */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(230, 25, 25, 0.038) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scanline overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.09) 3px,
+    rgba(0, 0, 0, 0.09) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* -- TYPOGRAPHY ------------------------------------------------- */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* -- SHARED BUTTONS --------------------------------------------- */
+
+/* --- Primary - Sign In --- */
+.btn-primary {
+  display: block;
+  width: 100%;
+  padding: 16px 32px;
+  background: var(--pt-red);
+  color: var(--pt-white);
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.16em;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transform: skewX(var(--card-skew));
+  clip-path: polygon(
+    var(--cut) 0%, 100% 0%,
+    calc(100% - var(--cut)) 100%, 0% 100%
+  );
+  transition:
+    background var(--t-fast) var(--ease-out),
+    transform var(--t-snap) var(--ease-over),
+    box-shadow var(--t-snap) var(--ease-out);
+}
+
+/* Light sweep flash on hover */
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.20) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%);
+  transition: transform 0.22s var(--ease-out);
+}
+
+.btn-primary:hover {
+  background: var(--pt-red-hot);
+  transform: skewX(var(--card-skew)) scale(1.025) translateY(-2px);
+  box-shadow: 0 8px 32px var(--pt-red-glow);
+}
+
+.btn-primary:hover::before {
+  transform: translateX(160%);
+}
+
+.btn-primary:active {
+  transform: skewX(var(--card-skew)) scale(0.97);
+  transition-duration: var(--t-fast);
+}
+
+/* --- Secondary - Logout --- */
+.btn-secondary {
+  padding: 9px 26px;
+  background: transparent;
+  color: var(--pt-white);
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.13em;
+  border: 2px solid var(--pt-red);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transform: skewX(var(--card-skew));
+  clip-path: polygon(
+    var(--cut) 0%, 100% 0%,
+    calc(100% - var(--cut)) 100%, 0% 100%
+  );
+  transition:
+    background var(--t-fast) var(--ease-out),
+    transform var(--t-snap) var(--ease-over),
+    box-shadow var(--t-snap) var(--ease-out);
+}
+
+.btn-secondary:hover {
+  background: var(--pt-red);
+  transform: skewX(var(--card-skew)) scale(1.05) translateY(-1px);
+  box-shadow: 0 6px 20px var(--pt-red-glow);
+}
+
+.btn-secondary:active {
+  transform: skewX(var(--card-skew)) scale(0.96);
+  transition-duration: var(--t-fast);
+}
+
+/* ================================================================
+   LOGIN PAGE
+   ================================================================ */
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* -- SHATTER ENTRANCE (default) --------------------------------- */
+
+.container::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--pt-void);
+  clip-path: polygon(0 0, 58% 0, 44% 100%, 0 100%);
+  z-index: 50;
+  pointer-events: none;
+  animation: ptShardLeft 0.55s 0.06s var(--ease-out) both;
+}
+
+.container::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--pt-void);
+  clip-path: polygon(56% 0, 100% 0, 100% 100%, 42% 100%);
+  z-index: 50;
+  pointer-events: none;
+  animation: ptShardRight 0.55s 0.06s var(--ease-out) both;
+}
+
+@keyframes ptShardLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-108%); }
+}
+
+@keyframes ptShardRight {
+  from { transform: translateX(0); }
+  to   { transform: translateX(108%); }
+}
+
+/* Card slams in after shards clear */
+.login-card {
+  animation: ptCardSlam 0.38s 0.56s var(--ease-slam) both;
+}
+
+@keyframes ptCardSlam {
+  from {
+    opacity: 0;
+    transform: skewX(var(--card-skew)) scale(0.84) translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: skewX(var(--card-skew)) scale(1) translateY(0);
+  }
+}
+
+/* -- SLASH VARIANT ---------------------------------------------- */
+
+body[data-anim="slash"] .container::before {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  animation: ptSlashWipe 0.45s 0.05s cubic-bezier(0.86, 0, 0.07, 1) both;
+}
+
+body[data-anim="slash"] .container::after {
+  display: none;
+}
+
+@keyframes ptSlashWipe {
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  to   { clip-path: polygon(110% 0, 110% 0, 110% 100%, 110% 100%); }
+}
+
+body[data-anim="slash"] .login-card {
+  animation: ptCardSlashIn 0.38s 0.48s var(--ease-over) both;
+}
+
+@keyframes ptCardSlashIn {
+  from {
+    opacity: 0;
+    transform: skewX(var(--card-skew)) translateX(80px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: skewX(var(--card-skew)) translateX(0) scale(1);
+  }
+}
+
+/* -- FLICKER VARIANT -------------------------------------------- */
+
+body[data-anim="flicker"] .container::before,
+body[data-anim="flicker"] .container::after {
+  display: none;
+}
+
+body[data-anim="flicker"] .login-card {
+  animation: ptCardFlicker 0.80s var(--ease-out) both;
+}
+
+@keyframes ptCardFlicker {
+  0%   { opacity: 0;   filter: brightness(0);   transform: skewX(var(--card-skew)) scale(0.96); }
+  6%   { opacity: 1;   filter: brightness(9) blur(3px); }
+  12%  { opacity: 0;   filter: brightness(0); }
+  24%  { opacity: 1;   filter: brightness(6); }
+  34%  { opacity: 0;   filter: brightness(0); }
+  48%  { opacity: 1;   filter: brightness(3.5); }
+  58%  { opacity: 0;   filter: brightness(0); }
+  70%  { opacity: 1;   filter: brightness(2.5); transform: skewX(var(--card-skew)) scale(0.98); }
+  80%  { opacity: 0;   filter: brightness(0); }
+  90%  { opacity: 1;   filter: brightness(1.4); }
+  100% { opacity: 1;   filter: none; transform: skewX(var(--card-skew)) scale(1); }
+}
+
+/* -- LOGIN CARD STRUCTURE --------------------------------------- */
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--pt-surface);
+  border: 2px solid var(--pt-red);
+  border-left: 5px solid var(--pt-red);
+  padding: 52px 52px 48px;
+  position: relative;
+  transform: skewX(var(--card-skew));
+  isolation: isolate;
+}
+
+/* Red top accent bar */
+.login-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: var(--pt-red);
+  z-index: 1;
+}
+
+/* Halftone card texture */
+.login-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle, rgba(255, 255, 255, 0.022) 1px, transparent 1px
+  );
+  background-size: 10px 10px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Counter-skew all direct children */
+.login-card > * {
+  transform: skewX(var(--card-skew-inv));
+  position: relative;
+  z-index: 2;
+}
+
+/* -- CALLING CARD STAMP - the h1 -------------------------------- */
+.login-card h1 {
+  font-family: var(--font-display);
+  font-size: 66px;
+  letter-spacing: 0.10em;
+  line-height: 1;
+  background: var(--pt-red);
+  color: var(--pt-white);
+  display: inline-block;
+  padding: 2px 18px 6px;
+  margin-bottom: 18px;
+  transform: skewX(var(--card-skew-inv)) rotate(-1.8deg);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
+}
+
+.subtitle {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pt-text-dim);
+  margin-bottom: 36px;
+}
+
+/* -- FORM ELEMENTS ---------------------------------------------- */
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--pt-text-dim);
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--pt-void);
+  border: 1px solid rgba(230, 25, 25, 0.28);
+  border-bottom: 2px solid var(--pt-red);
+  color: var(--pt-white);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition:
+    border-color var(--t-fast) var(--ease-out),
+    background var(--t-fast),
+    box-shadow var(--t-fast);
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.form-group input:focus {
+  border-color: rgba(230, 25, 25, 0.6);
+  border-bottom-color: var(--pt-gold);
+  background: rgba(230, 25, 25, 0.04);
+  box-shadow: 0 4px 20px rgba(230, 25, 25, 0.14);
+}
+
+/* -- ERROR MESSAGE ---------------------------------------------- */
+
+.error-message {
+  display: none;
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  background: rgba(230, 25, 25, 0.12);
+  border-left: 3px solid var(--pt-red);
+  color: var(--pt-red-hot);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.error-message:not(:empty) {
+  display: block;
+  animation: ptErrorFlash 0.28s var(--ease-out);
+}
+
+@keyframes ptErrorFlash {
+  from { opacity: 0; transform: skewX(var(--card-skew-inv)) translateX(-12px); }
+  to   { opacity: 1; transform: skewX(var(--card-skew-inv)) translateX(0); }
+}
+
+/* -- BUTTON LOADING SPINNER ------------------------------------- */
+/* Used by login.js during async sign-in submission             */
+
+.loading {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--pt-white);
+  border-radius: 50%;
+  animation: ptSpin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+@keyframes ptSpin {
+  to { transform: rotate(360deg); }
+}
