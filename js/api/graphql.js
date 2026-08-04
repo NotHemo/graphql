@@ -211,10 +211,6 @@ export async function getObjectById(objectId) {
     return graphqlQuery(query, { id: objectId });
 }
 
-/**
- * Get comprehensive user stats
- * Combines multiple data sources
- */
 export async function getUserStats() {
     const query = `
         query {
@@ -225,25 +221,6 @@ export async function getUserStats() {
                 totalUp
                 totalDown
             }
-            transaction_aggregate(
-                where: { type: { _eq: "xp" } }
-            ) {
-                aggregate {
-                    sum {
-                        amount
-                    }
-                    count
-                }
-            }
-            result_aggregate(
-                where: { 
-                    object: { type: { _eq: "project" } }
-                }
-            ) {
-                aggregate {
-                    count
-                }
-            }
             progress_aggregate {
                 aggregate {
                     avg {
@@ -253,6 +230,6 @@ export async function getUserStats() {
             }
         }
     `;
-    
+
     return graphqlQuery(query);
 }

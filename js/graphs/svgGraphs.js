@@ -187,7 +187,7 @@ export function generateAuditRatioGraph(auditData, svgId) {
 
     const totalUp = auditData.totalUp || 0;
     const totalDown = auditData.totalDown || 0;
-    const ratio = totalDown > 0 ? (totalUp / totalDown).toFixed(2) : totalUp;
+    const ratio = totalDown > 0 ? (totalUp / totalDown).toFixed(1) : totalUp;
 
     // Background
     svg.appendChild(createSVGElement('rect', {
@@ -556,9 +556,9 @@ function polarToCartesian(centerX, centerY, radius, angleInDegrees) {
  * Format large numbers
  */
 function formatNumber(num) {
-    if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
-    if (num >= 1000) return (num / 1000).toFixed(1) + 'k';
-    return num.toString();
+    if (num >= 1000000) return (num / 1000000).toFixed(2) + ' MB';
+    if (num >= 1000) return (num / 1000).toFixed(1) + ' kB';
+    return num.toString() + ' B';
 }
 
 /**

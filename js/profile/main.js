@@ -34,21 +34,27 @@ document.addEventListener('DOMContentLoaded', async () => {
  */
 async function loadProfileData() {
     try {
-        // Fetch all data in parallel
+        // Fetch all data in parallel (large limit so XP totals cover full history, not just recent activity)
         const [userInfo, stats, transactions, progress, results] = await Promise.all([
             getUserInfo(),
             getUserStats(),
-            getUserTransactions(100),
+            getUserTransactions(5000),
             getUserProgress(),
             getProjectResults()
         ]);
-        
+
+        const xpTransactions = filterTopLevelXP(transactions.transaction);
+        const totalXP = xpTransactions.reduce((sum, t) => sum + t.amount, 0);
+
+        const dedupedResults = dedupeResultsByProject(results.result);
+        const projectsCompleted = dedupedResults.filter(r => r.grade >= 1).length;
+
         // Display data
         displayUserInfo(userInfo.user[0]);
-        displayStats(stats);
-        displayGraphs(transactions.transaction, stats.user[0], results.result);
-        displayRecentProjects(transactions.transaction);
-        
+        displayStats(stats, totalXP, projectsCompleted);
+        displayGraphs(xpTransactions, stats.user[0], dedupedResults);
+        displayRecentProjects(xpTransactions);
+
     } catch (error) {
         if (error.message === 'SESSION_EXPIRED') return;
 
@@ -76,19 +82,15 @@ function displayUserInfo(user) {
 /**
  * Display statistics cards
  */
-function displayStats(stats) {
-    // Total XP
-    const totalXP = stats.transaction_aggregate.aggregate.sum.amount || 0;
+function displayStats(stats, totalXP, projectsCompleted) {
     document.getElementById('totalXP').textContent = formatXP(totalXP);
-    
+
     // Audit Ratio
-    const auditRatio = stats.user[0].auditRatio?.toFixed(2) || '0.00';
+    const auditRatio = stats.user[0].auditRatio?.toFixed(1) || '0.0';
     document.getElementById('auditRatio').textContent = auditRatio;
-    
-    // Projects Completed
-    const projectsCount = stats.result_aggregate.aggregate.count || 0;
-    document.getElementById('projectsCompleted').textContent = projectsCount;
-    
+
+    document.getElementById('projectsCompleted').textContent = projectsCompleted;
+
     // Average Grade
     const avgGrade = stats.progress_aggregate.aggregate.avg.grade;
     const gradePercent = avgGrade ? (avgGrade * 100).toFixed(1) + '%' : 'N/A';
@@ -101,13 +103,13 @@ function displayStats(stats) {
 function displayGraphs(transactions, userData, results) {
     // XP Over Time
     generateXPOverTimeGraph(transactions, 'xpOverTimeGraph');
-    
+
     // Audit Ratio
     generateAuditRatioGraph(userData, 'auditRatioGraph');
-    
+
     // XP by Project
     generateXPByProjectGraph(transactions, 'xpByProjectGraph');
-    
+
     // Pass/Fail Ratio
     generatePassFailGraph(results, 'passFailGraph');
 }
@@ -157,13 +159,33 @@ function displayRecentProjects(transactions) {
 // Helper Functions
 // ============================================
 
+function pathDepth(path) {
+    return (path || '').split('/').filter(Boolean).length;
+}
+
+function filterTopLevelXP(transactions) {
+    return transactions.filter(t => pathDepth(t.path) === 3);
+}
+
+function dedupeResultsByProject(results) {
+    const seen = new Set();
+    const deduped = [];
+    for (const r of results) {
+        const key = r.object?.id ?? r.path;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        deduped.push(r);
+    }
+    return deduped;
+}
+
 /**
  * Format XP value
  */
 function formatXP(xp) {
-    if (xp >= 1000000) return (xp / 1000000).toFixed(2) + 'M';
-    if (xp >= 1000) return (xp / 1000).toFixed(1) + 'k';
-    return xp.toLocaleString();
+    if (xp >= 1000000) return (xp / 1000000).toFixed(2) + ' MB';
+    if (xp >= 1000) return (xp / 1000).toFixed(1) + ' kB';
+    return xp.toLocaleString() + ' B';
 }
 
 /**
