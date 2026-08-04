@@ -115,23 +115,6 @@
   animation: ptUserCardIn 0.42s 0.18s var(--ease-slam) both;
 }
 
-/* "PHANTOM THIEVES" watermark */
-.user-basic-info::before {
-  content: 'PHANTOM THIEVES';
-  position: absolute;
-  font-family: var(--font-display);
-  font-size: 86px;
-  letter-spacing: 0.06em;
-  color: var(--pt-red);
-  opacity: 0.055;
-  white-space: nowrap;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-8deg);
-  pointer-events: none;
-  z-index: 0;
-}
-
 /* Top gradient accent */
 .user-basic-info::after {
   content: '';

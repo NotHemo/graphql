@@ -14,6 +14,12 @@ const identifierInput = document.getElementById('identifier');
 const passwordInput = document.getElementById('password');
 const errorMessage = document.getElementById('errorMessage');
 
+// Show a message if we landed here because the session expired
+if (new URLSearchParams(window.location.search).get('expired') === '1') {
+    showError('Your session has expired. Please sign in again.');
+    window.history.replaceState({}, document.title, 'index.html');
+}
+
 /**
  * Display error message
  */

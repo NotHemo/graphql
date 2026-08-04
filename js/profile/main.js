@@ -50,6 +50,8 @@ async function loadProfileData() {
         displayRecentProjects(transactions.transaction);
         
     } catch (error) {
+        if (error.message === 'SESSION_EXPIRED') return;
+
         console.error('Error loading profile data:', error);
         alert('Failed to load profile data. Please try refreshing the page.');
     }

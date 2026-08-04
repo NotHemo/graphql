@@ -3,18 +3,19 @@
 // ============================================
 
 import { API_CONFIG } from '../config.js';
-import { getToken } from '../auth/auth.js';
+import { getToken, isAuthenticated, handleSessionExpired } from '../auth/auth.js';
 
 /**
  * Execute a GraphQL query
  */
 export async function graphqlQuery(query, variables = {}) {
-    const token = getToken();
-    
-    if (!token) {
-        throw new Error('No authentication token found. Please log in.');
+    if (!isAuthenticated()) {
+        handleSessionExpired();
+        throw new Error('SESSION_EXPIRED');
     }
-    
+
+    const token = getToken();
+
     try {
         console.log('GraphQL Query:', {
             endpoint: API_CONFIG.graphqlEndpoint,
@@ -35,6 +36,11 @@ export async function graphqlQuery(query, variables = {}) {
             })
         });
         
+        if (response.status === 401) {
+            handleSessionExpired();
+            throw new Error('SESSION_EXPIRED');
+        }
+
         if (!response.ok) {
             const errorText = await response.text();
             console.error('GraphQL HTTP Error:', {
