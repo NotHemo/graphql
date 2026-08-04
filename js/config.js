@@ -1,10 +1,10 @@
 export const API_CONFIG = {
-    domain: 'learn.reboot01.com/',
+    rebootdomain: 'learn.reboot01.com/',
     get signinEndpoint() {
-        return `https://${this.domain}/api/auth/signin`;
+        return `https://${this.rebootdomain}/api/auth/signin`;
     },
     get graphqlEndpoint() {
-        return `https://${this.domain}/api/graphql-engine/v1/graphql`;
+        return `https://${this.rebootdomain}/api/graphql-engine/v1/graphql`;
     }
 };
 

@@ -32,7 +32,7 @@ Open `js/config.js` and update the domain:
 
 ```javascript
 export const API_CONFIG = {
-    domain: 'your-school-domain.com', // Replace with your actual domain
+    domain: 'your-school-domain.com',
     ...
 };
 ```
