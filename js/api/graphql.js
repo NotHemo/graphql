@@ -91,9 +91,9 @@ export async function getUserInfo() {
  * Get user transactions (XP)
  * Example of query with ARGUMENTS and NESTED data
  */
-export async function getUserTransactions(limit = 100) {
+export async function getUserTransactions(limit = 100, offset = 0) {
     const query = `
-        query($limit: Int!) {
+        query($limit: Int!, $offset: Int!) {
             transaction(
                 where: {
                     type: { _eq: "xp" }
@@ -101,6 +101,7 @@ export async function getUserTransactions(limit = 100) {
                 }
                 order_by: { createdAt: desc }
                 limit: $limit
+                offset: $offset
             ) {
                 id
                 type
@@ -115,8 +116,31 @@ export async function getUserTransactions(limit = 100) {
             }
         }
     `;
-    
-    return graphqlQuery(query, { limit });
+
+    return graphqlQuery(query, { limit, offset });
+}
+
+/**
+ * Get every XP transaction the user has, paginating past the single-request
+ * row limit. A fixed `limit` on getUserTransactions silently drops whatever
+ * falls outside the window (oldest transactions, since results are ordered
+ * newest-first) once the account has more xp transactions than that limit —
+ * which piscine sub-exercises alone can easily exceed.
+ */
+export async function getAllUserTransactions(pageSize = 1000) {
+    let offset = 0;
+    let all = [];
+
+    while (true) {
+        const page = await getUserTransactions(pageSize, offset);
+        const rows = page.transaction;
+        all = all.concat(rows);
+
+        if (rows.length < pageSize) break;
+        offset += pageSize;
+    }
+
+    return all;
 }
 
 /**

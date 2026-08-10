@@ -5,7 +5,7 @@
 import { requireAuth, logout } from '../auth/auth.js';
 import {
     getUserInfo,
-    getUserTransactions,
+    getAllUserTransactions,
     getUserProgress,
     getUserStats,
     getProjectResults
@@ -34,16 +34,18 @@ document.addEventListener('DOMContentLoaded', async () => {
  */
 async function loadProfileData() {
     try {
-        // Fetch all data in parallel (large limit so XP totals cover full history, not just recent activity)
-        const [userInfo, stats, transactions, progress, results] = await Promise.all([
+        // Fetch all data in parallel. Transactions are paginated (see
+        // getAllUserTransactions) so the XP total reflects the user's whole
+        // history, not just whatever fits in a single page.
+        const [userInfo, stats, allTransactions, progress, results] = await Promise.all([
             getUserInfo(),
             getUserStats(),
-            getUserTransactions(5000),
+            getAllUserTransactions(),
             getUserProgress(),
             getProjectResults()
         ]);
 
-        const xpTransactions = filterTopLevelXP(transactions.transaction);
+        const xpTransactions = filterTopLevelXP(allTransactions);
         const totalXP = xpTransactions.reduce((sum, t) => sum + t.amount, 0);
 
         const dedupedResults = dedupeResultsByProject(results.result);
