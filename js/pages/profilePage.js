@@ -1,8 +1,9 @@
 // ============================================
-// Profile Page Main Script
+// Profile Page
 // ============================================
 
-import { requireAuth, logout } from '../auth/auth.js';
+import { logout } from '../auth/auth.js';
+import { navigate } from '../router.js';
 import {
     getUserInfo,
     getAllUserTransactions,
@@ -17,17 +18,92 @@ import {
     generatePassFailGraph
 } from '../graphs/svgGraphs.js';
 
-// Require authentication
-requireAuth();
+export function renderProfile() {
+    document.title = 'My Profile - GraphQL';
 
-// Initialize page
-document.addEventListener('DOMContentLoaded', async () => {
-    // Set up logout button
+    const app = document.getElementById('app');
+    app.innerHTML = `
+        <nav class="navbar">
+            <div class="nav-content">
+                <h1>My Profile</h1>
+                <button id="logoutBtn" class="btn-secondary">Logout</button>
+            </div>
+        </nav>
+
+        <main class="profile-container">
+            <!-- User Info Section -->
+            <section class="user-info-section">
+                <div class="user-header">
+                    <div id="userBasicInfo" class="user-basic-info">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Cards Section -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card" id="xpCard">
+                        <h3>Total XP</h3>
+                        <div class="stat-value" id="totalXP">--</div>
+                    </div>
+
+                    <div class="stat-card" id="auditCard">
+                        <h3>Audit Ratio</h3>
+                        <div class="stat-value" id="auditRatio">--</div>
+                    </div>
+
+                    <div class="stat-card" id="projectsCard">
+                        <h3>Projects Completed</h3>
+                        <div class="stat-value" id="projectsCompleted">--</div>
+                    </div>
+
+                    <div class="stat-card" id="gradeCard">
+                        <h3>Average Grade</h3>
+                        <div class="stat-value" id="averageGrade">--</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Graphs Section -->
+            <section class="graphs-section">
+                <h2>Statistics & Progress</h2>
+
+                <div class="graph-container">
+                    <div class="graph-card">
+                        <h3>XP Progression Over Time</h3>
+                        <svg id="xpOverTimeGraph" class="graph-svg"></svg>
+                    </div>
+
+                    <div class="graph-card">
+                        <h3>Audit Ratio</h3>
+                        <svg id="auditRatioGraph" class="graph-svg"></svg>
+                    </div>
+
+                    <div class="graph-card">
+                        <h3>XP by Project</h3>
+                        <svg id="xpByProjectGraph" class="graph-svg"></svg>
+                    </div>
+
+                    <div class="graph-card">
+                        <h3>Pass/Fail Ratio</h3>
+                        <svg id="passFailGraph" class="graph-svg"></svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects List Section -->
+            <section class="projects-section">
+                <h2>Recent Projects</h2>
+                <div id="projectsList" class="projects-list">
+                </div>
+            </section>
+        </main>
+    `;
+
     document.getElementById('logoutBtn').addEventListener('click', logout);
-    
-    // Load all data
-    await loadProfileData();
-});
+
+    loadProfileData();
+}
 
 async function loadProfileData() {
     try {
@@ -38,7 +114,7 @@ async function loadProfileData() {
             getAllUserTransactions(),
             getUserProgress(),
             getProjectResults()
-            
+
         ]);
 
         const xpTransactions = filterTopLevelXP(allTransactions);
@@ -57,15 +133,15 @@ async function loadProfileData() {
         if (error.message === 'SESSION_EXPIRED') return;
 
         console.error('Error loading profile data:', error);
-        alert('Failed to load profile data. Please try refreshing the page.');
+        navigate('/error?message=' + encodeURIComponent('Failed to load profile data. Please try refreshing the page.'));
     }
 }
 
 function displayUserInfo(user) {
     const userInfoDiv = document.getElementById('userBasicInfo');
-    
+
     const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.login;
-    
+
     userInfoDiv.innerHTML = `
         <h2>${fullName}</h2>
         <p><strong>Login:</strong> ${user.login}</p>
@@ -107,7 +183,7 @@ function displayGraphs(transactions, userData, results) {
 // recent projects display
 function displayRecentProjects(transactions) {
     const projectsList = document.getElementById('projectsList');
-    
+
     // Group by project
     const projects = {};
     transactions.forEach(t => {
@@ -122,12 +198,12 @@ function displayRecentProjects(transactions) {
         }
         projects[projectName].xp += t.amount;
     });
-    
+
     // Convert to array and sort by date
     const projectsArray = Object.values(projects)
         .sort((a, b) => new Date(b.date) - new Date(a.date))
         .slice(0, 10);
-    
+
     // Display
     projectsList.innerHTML = projectsArray.map(project => `
         <div class="project-item">

@@ -1,28 +1,49 @@
 # GraphQL Profile Project
 
-A modern, interactive profile page that displays user data from a GraphQL API with beautiful SVG visualizations.
+A modern, interactive single-page app that displays user data from a GraphQL API with beautiful SVG visualizations.
 
 ## 📁 Project Structure
 
 ```
 graphql/
-├── index.html              # Login page
-├── profile.html            # Main profile page
+├── index.html              # SPA shell (single entry point, all routes)
+├── 404.html                # Static-host fallback → redirects into the SPA's 404 view
 ├── styles/
 │   ├── main.css           # Base styles, login page
-│   └── profile.css        # Profile page specific styles
+│   ├── profile.css        # Profile page specific styles
+│   └── errors.css         # 404 / generic error page styles
 └── js/
-    ├── config.js          # API configuration
+    ├── app.js              # Route table / entry point
+    ├── router.js           # Minimal hash router (#/login, #/profile, #/error, 404)
+    ├── config.js           # API configuration
     ├── auth/
-    │   ├── auth.js        # Authentication utilities
-    │   └── login.js       # Login page logic
+    │   └── auth.js         # Authentication utilities
     ├── api/
-    │   └── graphql.js     # GraphQL API client
+    │   └── graphql.js      # GraphQL API client
     ├── graphs/
-    │   └── svgGraphs.js   # SVG graph generators
-    └── profile/
-        └── main.js        # Profile page main script
+    │   └── svgGraphs.js    # SVG graph generators
+    └── pages/
+        ├── loginPage.js     # Login view
+        ├── profilePage.js   # Profile view
+        ├── errorPage.js     # Generic error view
+        └── notFoundPage.js  # 404 view
 ```
+
+## 🧭 Routing
+
+The app is a single HTML page (`index.html`); `js/router.js` swaps views in and
+out of `#app` based on the URL hash:
+
+| Route              | View                                             |
+|---------------------|--------------------------------------------------|
+| `#/login`           | Sign-in form (redirects to `#/profile` if already authenticated) |
+| `#/profile`          | Dashboard (redirects to `#/login` if not authenticated) |
+| `#/error?message=…` | Generic error page, used when data fails to load |
+| anything else        | 404 page |
+
+`404.html` exists purely for static hosts (GitHub Pages, etc.) that serve it
+for unmatched real URLs — it redirects into the SPA so the themed 404 view
+still shows up.
 
 ## 🚀 Getting Started
 

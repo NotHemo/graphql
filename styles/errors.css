@@ -1,0 +1,95 @@
+/* ================================================================
+   GRAPHQL DASHBOARD
+   styles/errors.css | 404 / Generic Error Pages
+   ================================================================ */
+
+/* -- ERROR CARD --------------------------------------------------
+   Shares .container's centering + shatter entrance from main.css.
+   ------------------------------------------------------------- */
+
+.error-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--pt-surface);
+  border: 2px solid var(--pt-red);
+  border-left: 5px solid var(--pt-red);
+  padding: 52px 52px 48px;
+  position: relative;
+  text-align: center;
+  transform: skewX(var(--card-skew));
+  isolation: isolate;
+  animation: ptCardSlam 0.38s 0.56s var(--ease-slam) both;
+}
+
+/* Red top accent bar */
+.error-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: var(--pt-red);
+  z-index: 1;
+}
+
+/* Halftone card texture */
+.error-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle, rgba(255, 255, 255, 0.022) 1px, transparent 1px
+  );
+  background-size: 10px 10px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Counter-skew all direct children */
+.error-card > * {
+  transform: skewX(var(--card-skew-inv));
+  position: relative;
+  z-index: 2;
+}
+
+.error-code {
+  font-family: var(--font-display);
+  font-size: 88px;
+  letter-spacing: 0.10em;
+  line-height: 1;
+  background: var(--pt-red);
+  color: var(--pt-white);
+  display: inline-block;
+  padding: 2px 24px 8px;
+  margin-bottom: 22px;
+  transform: skewX(var(--card-skew-inv)) rotate(-1.8deg);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
+}
+
+.error-card h1 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  letter-spacing: 0.08em;
+  color: var(--pt-white);
+  margin-bottom: 16px;
+}
+
+.error-text {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--pt-text-dim);
+  margin-bottom: 36px;
+  line-height: 1.5;
+}
+
+.error-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.error-actions .btn-secondary {
+  width: 100%;
+  display: block;
+}

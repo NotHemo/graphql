@@ -26,7 +26,3 @@ build/
 # Temporary files
 *.tmp
 .cache/
-
-# Tooling / generated
-.claude/
-graphify-out/

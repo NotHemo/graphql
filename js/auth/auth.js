@@ -1,4 +1,5 @@
 import { API_CONFIG, STORAGE_KEYS } from '../config.js';
+import { navigate } from '../router.js';
 
 export function encodeCredentials(identifier, password) {
     const credentials = `${identifier}:${password}`;
@@ -117,7 +118,7 @@ export function logout() {
     localStorage.removeItem(STORAGE_KEYS.USER_ID);
     localStorage.removeItem(STORAGE_KEYS.USER_LOGIN);
 
-    window.location.href = 'index.html';
+    navigate('/login');
 }
 
 // clear data when logging out or session expired
@@ -126,17 +127,5 @@ export function handleSessionExpired() {
     localStorage.removeItem(STORAGE_KEYS.USER_ID);
     localStorage.removeItem(STORAGE_KEYS.USER_LOGIN);
 
-    window.location.href = 'index.html?expired=1';
-}
-
-export function redirectIfAuthenticated() {
-    if (isAuthenticated()) {
-        window.location.href = 'profile.html';
-    }
-}
-
-export function requireAuth() {
-    if (!isAuthenticated()) {
-        window.location.href = 'index.html';
-    }
+    navigate('/login?expired=1');
 }
