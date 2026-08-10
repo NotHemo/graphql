@@ -120,10 +120,7 @@ export function logout() {
     window.location.href = 'index.html';
 }
 
-/**
- * Clear auth data and redirect to login with a "session expired" flag.
- * Used when a token is missing/expired or the API rejects it with 401.
- */
+// clear data when logging out or session expired
 export function handleSessionExpired() {
     localStorage.removeItem(STORAGE_KEYS.JWT_TOKEN);
     localStorage.removeItem(STORAGE_KEYS.USER_ID);

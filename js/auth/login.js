@@ -14,32 +14,24 @@ const identifierInput = document.getElementById('identifier');
 const passwordInput = document.getElementById('password');
 const errorMessage = document.getElementById('errorMessage');
 
-// Show a message if we landed here because the session expired
+// for expired sessions
 if (new URLSearchParams(window.location.search).get('expired') === '1') {
     showError('Your session has expired. Please sign in again.');
     window.history.replaceState({}, document.title, 'index.html');
 }
 
-/**
- * Display error message
- */
+// error messages
 function showError(message) {
     errorMessage.textContent = message;
     errorMessage.classList.add('show');
     console.error('Login Error:', message);
 }
 
-/**
- * Hide error message
- */
 function hideError() {
     errorMessage.textContent = '';
     errorMessage.classList.remove('show');
 }
 
-/**
- * Handle form submission
- */
 loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     hideError();
@@ -65,12 +57,10 @@ loginForm.addEventListener('submit', async (e) => {
     });
     
     try {
-        // Attempt signin
         const token = await signin(identifier, password);
         
         console.log('Token received, attempting to save...');
         
-        // Save authentication data
         const saved = saveAuthData(token);
         
         if (saved) {

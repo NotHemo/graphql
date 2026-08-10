@@ -1,34 +1,8 @@
 /* ================================================================
-   PHANTOM THIEVES DASHBOARD - PERSONA 5 ROYAL THEME
+   GRAPHQL DASHBOARD
    styles/profile.css | Dashboard / Profile Page
    ================================================================ */
 
-/*
- * SVG GRAPH COLOR SPECIFICATION
- * Pass these exact values to your JS graph renderers.
- * IDs: xpOverTimeGraph, auditRatioGraph,
- *       xpByProjectGraph, passFailGraph
- *
- *  const GRAPH_COLORS = {
- *    svgBg:          '#0d0d0d',
- *    gridStroke:     'rgba(255,255,255,0.07)',  // 1px
- *    axisStroke:     'rgba(255,255,255,0.20)',  // 1px
- *    barFill:        '#E61919',
- *    barFillHover:   '#FF2020',
- *    lineStroke:     '#E61919',                // 2.5px
- *    areaFill:       'rgba(230,25,25,0.18)',
- *    dotFill:        '#FFD700',
- *    dotStroke:      '#E61919',                // 2px
- *    labelFill:      '#FFFFFF',
- *    tickFill:       'rgba(255,255,255,0.48)',
- *    fontFamily:     "'Share Tech Mono', monospace",
- *    fontSize:       '11px',
- *    piePass:        '#E61919',
- *    pieFail:        'rgba(255,255,255,0.09)',
- *    pieCenter:      '#0d0d0d',               // donut hole
- *    highlight:      '#FFD700',               // selected state
- *  };
- */
 
 /* -- NAVBAR ----------------------------------------------------- */
 

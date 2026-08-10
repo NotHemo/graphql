@@ -20,9 +20,7 @@ const GRAPH_COLORS = {
     highlight:   '#FFD700',
 };
 
-/**
- * Create SVG namespace element
- */
+// svg element
 function createSVGElement(tag, attrs = {}) {
     const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
     Object.entries(attrs).forEach(([key, value]) => {
@@ -31,18 +29,14 @@ function createSVGElement(tag, attrs = {}) {
     return element;
 }
 
-/**
- * Clear SVG content
- */
+// clear svg content
 function clearSVG(svgElement) {
     while (svgElement.firstChild) {
         svgElement.removeChild(svgElement.firstChild);
     }
 }
 
-/**
- * Generate XP Over Time Line Graph
- */
+// generate XP over time line graph
 export function generateXPOverTimeGraph(transactions, svgId) {
     const svg = document.getElementById(svgId);
     if (!svg || !transactions || transactions.length === 0) return;
@@ -169,9 +163,7 @@ export function generateXPOverTimeGraph(transactions, svgId) {
     svg.appendChild(xAxisLabel);
 }
 
-/**
- * Generate Audit Ratio Donut Chart
- */
+// audiot ratio graph
 export function generateAuditRatioGraph(auditData, svgId) {
     const svg = document.getElementById(svgId);
     if (!svg || !auditData) return;
@@ -295,9 +287,7 @@ export function generateAuditRatioGraph(auditData, svgId) {
     svg.appendChild(downText);
 }
 
-/**
- * Generate XP by Project Bar Chart
- */
+// xp by project chart
 export function generateXPByProjectGraph(transactions, svgId) {
     const svg = document.getElementById(svgId);
     if (!svg || !transactions || transactions.length === 0) return;
@@ -400,9 +390,7 @@ export function generateXPByProjectGraph(transactions, svgId) {
     }));
 }
 
-/**
- * Generate Pass/Fail Ratio Pie Chart
- */
+// pass and fail chart
 export function generatePassFailGraph(results, svgId) {
     const svg = document.getElementById(svgId);
     if (!svg || !results || results.length === 0) return;
@@ -516,9 +504,6 @@ export function generatePassFailGraph(results, svgId) {
 // Helper Functions
 // ============================================
 
-/**
- * Describe an arc for donut chart
- */
 function describeArc(x, y, outerRadius, innerRadius, startAngle, endAngle) {
     const start = polarToCartesian(x, y, outerRadius, endAngle);
     const end = polarToCartesian(x, y, outerRadius, startAngle);
@@ -530,9 +515,6 @@ function describeArc(x, y, outerRadius, innerRadius, startAngle, endAngle) {
     return `M ${start.x} ${start.y} A ${outerRadius} ${outerRadius} 0 ${largeArcFlag} 0 ${end.x} ${end.y} L ${innerEnd.x} ${innerEnd.y} A ${innerRadius} ${innerRadius} 0 ${largeArcFlag} 1 ${innerStart.x} ${innerStart.y} Z`;
 }
 
-/**
- * Describe a slice for pie chart
- */
 function describeSlice(x, y, radius, startAngle, endAngle) {
     const start = polarToCartesian(x, y, radius, endAngle);
     const end = polarToCartesian(x, y, radius, startAngle);
@@ -541,9 +523,6 @@ function describeSlice(x, y, radius, startAngle, endAngle) {
     return `M ${x} ${y} L ${start.x} ${start.y} A ${radius} ${radius} 0 ${largeArcFlag} 0 ${end.x} ${end.y} Z`;
 }
 
-/**
- * Convert polar coordinates to cartesian
- */
 function polarToCartesian(centerX, centerY, radius, angleInDegrees) {
     const angleInRadians = (angleInDegrees - 90) * Math.PI / 180.0;
     return {
@@ -551,19 +530,13 @@ function polarToCartesian(centerX, centerY, radius, angleInDegrees) {
         y: centerY + (radius * Math.sin(angleInRadians))
     };
 }
-
-/**
- * Format large numbers
- */
+// kb to mb conversion
 function formatNumber(num) {
     if (num >= 1000000) return (num / 1000000).toFixed(2) + ' MB';
     if (num >= 1000) return (num / 1000).toFixed(1) + ' kB';
     return num.toString() + ' B';
 }
 
-/**
- * Truncate text
- */
 function truncateText(text, maxLength) {
     return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
 }

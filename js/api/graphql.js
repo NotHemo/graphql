@@ -67,10 +67,7 @@ export async function graphqlQuery(query, variables = {}) {
     }
 }
 
-/**
- * Get user basic information
- * Example of NORMAL query
- */
+// get user info, normal query
 export async function getUserInfo() {
     const query = `
         query {
@@ -87,10 +84,7 @@ export async function getUserInfo() {
     return graphqlQuery(query);
 }
 
-/**
- * Get user transactions (XP)
- * Example of query with ARGUMENTS and NESTED data
- */
+// getting user xp, nested query
 export async function getUserTransactions(limit = 100, offset = 0) {
     const query = `
         query($limit: Int!, $offset: Int!) {
@@ -143,10 +137,7 @@ export async function getAllUserTransactions(pageSize = 1000) {
     return all;
 }
 
-/**
- * Get user progress/results
- * Example of NESTED query with relationships
- */
+// user progress, nested query
 export async function getUserProgress() {
     const query = `
         query {
@@ -168,9 +159,7 @@ export async function getUserProgress() {
     return graphqlQuery(query);
 }
 
-/**
- * Get audit information (up and down)
- */
+// audits info
 export async function getUserAudits() {
     const query = `
         query {
@@ -186,10 +175,7 @@ export async function getUserAudits() {
     return graphqlQuery(query);
 }
 
-/**
- * Get project results with filtering
- * Example of query with ARGUMENTS  
- */
+// project results
 export async function getProjectResults() {
     const query = `
         query {
@@ -216,10 +202,7 @@ export async function getProjectResults() {
     return graphqlQuery(query);
 }
 
-/**
- * Get specific object by ID
- * Example of query with specific ARGUMENT
- */
+// get object by id
 export async function getObjectById(objectId) {
     const query = `
         query($id: Int!) {

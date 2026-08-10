@@ -29,20 +29,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadProfileData();
 });
 
-/**
- * Load all profile data
- */
 async function loadProfileData() {
     try {
-        // Fetch all data in parallel. Transactions are paginated (see
-        // getAllUserTransactions) so the XP total reflects the user's whole
-        // history, not just whatever fits in a single page.
+
         const [userInfo, stats, allTransactions, progress, results] = await Promise.all([
             getUserInfo(),
             getUserStats(),
             getAllUserTransactions(),
             getUserProgress(),
             getProjectResults()
+            
         ]);
 
         const xpTransactions = filterTopLevelXP(allTransactions);
@@ -51,7 +47,7 @@ async function loadProfileData() {
         const dedupedResults = dedupeResultsByProject(results.result);
         const projectsCompleted = dedupedResults.filter(r => r.grade >= 1).length;
 
-        // Display data
+        // data to display..
         displayUserInfo(userInfo.user[0]);
         displayStats(stats, totalXP, projectsCompleted);
         displayGraphs(xpTransactions, stats.user[0], dedupedResults);
@@ -65,9 +61,6 @@ async function loadProfileData() {
     }
 }
 
-/**
- * Display user basic information
- */
 function displayUserInfo(user) {
     const userInfoDiv = document.getElementById('userBasicInfo');
     
@@ -81,9 +74,6 @@ function displayUserInfo(user) {
     `;
 }
 
-/**
- * Display statistics cards
- */
 function displayStats(stats, totalXP, projectsCompleted) {
     document.getElementById('totalXP').textContent = formatXP(totalXP);
 
@@ -99,9 +89,7 @@ function displayStats(stats, totalXP, projectsCompleted) {
     document.getElementById('averageGrade').textContent = gradePercent;
 }
 
-/**
- * Display all graphs
- */
+// all the graphs to display
 function displayGraphs(transactions, userData, results) {
     // XP Over Time
     generateXPOverTimeGraph(transactions, 'xpOverTimeGraph');
@@ -116,9 +104,7 @@ function displayGraphs(transactions, userData, results) {
     generatePassFailGraph(results, 'passFailGraph');
 }
 
-/**
- * Display recent projects list
- */
+// recent projects display
 function displayRecentProjects(transactions) {
     const projectsList = document.getElementById('projectsList');
     
@@ -181,18 +167,12 @@ function dedupeResultsByProject(results) {
     return deduped;
 }
 
-/**
- * Format XP value
- */
 function formatXP(xp) {
     if (xp >= 1000000) return (xp / 1000000).toFixed(2) + ' MB';
     if (xp >= 1000) return (xp / 1000).toFixed(1) + ' kB';
     return xp.toLocaleString() + ' B';
 }
 
-/**
- * Format date
- */
 function formatDate(dateString) {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
