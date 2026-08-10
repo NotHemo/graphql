@@ -39,7 +39,7 @@ export function renderLogin(query) {
     const passwordInput = document.getElementById('password');
     const errorMessage = document.getElementById('errorMessage');
 
-    // for expired sessions (?expired=1 on the /login route)
+    // for expired sessions
     if (query.get('expired') === '1') {
         showError('Your session has expired. Please sign in again.');
     }

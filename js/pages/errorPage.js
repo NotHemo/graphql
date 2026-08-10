@@ -1,8 +1,6 @@
 // ============================================
 // Generic Error Page
 // ============================================
-// Reached via navigate('/error?message=...') whenever something fails
-// outside the normal in-form error handling (e.g. profile data load).
 
 import { navigate } from '../router.js';
 import { isAuthenticated } from '../auth/auth.js';

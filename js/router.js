@@ -10,9 +10,6 @@ export function route(path, handler) {
     routes.set(path, handler);
 }
 
-/**
- * Register the handler used when no route matches (404).
- */
 export function setNotFound(handler) {
     notFoundHandler = handler;
 }
@@ -45,10 +42,6 @@ async function resolve() {
     }
 }
 
-/**
- * Start listening for hash changes and resolve the current route.
- * Call once, after all routes have been registered.
- */
 export function startRouter() {
     window.addEventListener('hashchange', resolve);
     resolve();
