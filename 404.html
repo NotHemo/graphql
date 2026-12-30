@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <title>404 Not Found</title>
     <script>
-        window.location.replace('/index.html#/404');
+        // Project sites live under /<repo>/, so keep the first path segment.
+        window.location.replace('/' + window.location.pathname.split('/')[1] + '/#/404');
     </script>
 </head>
 <body></body>
